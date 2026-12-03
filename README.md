@@ -1,5 +1,7 @@
 # groundhazard (PoC)
 
+**Repositorio público:** https://github.com/marianoalda/groundhazard
+
 Prueba de concepto Android: detectar **irregularidades gruesas del suelo** mientras se anda, usando **ARCore Depth** (depth-from-motion / ToF si existe) + **IMU** + ajuste de plano de suelo. **No** implementa estéreo temporal casero de 2 frames como núcleo.
 
 > Asistencia experimental — no es un sistema de seguridad certificado.
