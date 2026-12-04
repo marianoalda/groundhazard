@@ -1,0 +1,17 @@
+{
+  "frame": 2,
+  "file": "frame2.jpg",
+  "timestampMs": 1796325513482,
+  "pitchDeg": -51.87040710449219,
+  "rollDeg": -0.8660273551940918,
+  "focusDiopters": 0.3270111083984375,
+  "focusRangeM": 3.058000087738037,
+  "heightM": 0.25,
+  "heightSource": "focus_clamped",
+  "accel": {
+    "ax": 0.10474632680416107,
+    "ay": 6.929418087005615,
+    "az": 8.828020095825195,
+    "mag": 11.223268508911133
+  }
+}

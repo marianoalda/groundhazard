@@ -1,0 +1,15 @@
+{
+  "sessionId": "20261203_201824",
+  "savedAtMs": 1796325513966,
+  "frames": [
+    {
+      "index": 1,
+      "heightM": 1.149999976158142
+    },
+    {
+      "index": 2,
+      "heightM": 0.25
+    }
+  ],
+  "notes": "Par de fotogramas + telemetr\u00eda IMU/foco capturados para investigaci\u00f3n est\u00e9reo temporal."
+}

@@ -1,54 +1,40 @@
-# groundhazard (PoC)
+# groundhazard
 
-**Repositorio público:** https://github.com/marianoalda/groundhazard
+**Repositorio:** https://github.com/marianoalda/groundhazard
 
-Prueba de concepto Android: detectar **irregularidades gruesas del suelo** mientras se anda, usando **ARCore Depth** (depth-from-motion / ToF si existe) + **IMU** + ajuste de plano de suelo. **No** implementa estéreo temporal casero de 2 frames como núcleo.
+Investigación previa a cualquier app móvil: detectar irregularidades del suelo a partir de **dos fotogramas sucesivos** (estéreo temporal) tomados al caminar, con telemetría de orientación y foco.
 
-> Asistencia experimental — no es un sistema de seguridad certificado.
+> Fase actual: solo investigación offline. No hay implementación Android en este repositorio.
 
-## Documentación del plan
+---
 
-| Documento | Contenido |
-|---|---|
-| [doc/threat-scope.md](doc/threat-scope.md) | Amenazas in/out of scope, FP/FN, umbrales |
-| [doc/latency-budget.md](doc/latency-budget.md) | Presupuesto vs ciclo de paso |
-| [doc/architecture.md](doc/architecture.md) | Pipeline |
+## Objetivo central
 
-## Requisitos
+Obtener una **visión 3D útil del suelo delante** a partir de un par de imágenes y su telemetría, con calidad suficiente como para valorar riesgos (escalones, socavones, desniveles) antes de decidir arquitectura de producto.
 
-- JDK 17+, Android SDK (`platforms/android-35`)
-- Dispositivo con ARCore y Depth API para el modo cámara (el botón **Synthetic** funciona sin depth hardware)
+### Preguntas de investigación
 
-```bash
-echo "sdk.dir=$ANDROID_HOME" > local.properties   # ya apunta a /home/mjam/Android/Sdk en este árbol
-```
+1. **Correspondencias** — ¿cómo seleccionar y casar elementos verdaderamente representativos entre los dos fotogramas (p. ej. normalización de contraste en HSI compartida)?
+2. **Autocalibrado relativo** — ¿se puede recuperar la pose relativa de las dos cámaras virtuales por análisis estereoscópico / mínimos cuadrados a partir de esos puntos?
+3. **Geometría 3D** — con esa calibración, ¿qué malla o nube del suelo es estable y interpretable?
+4. **Visión estéreo** — ¿cómo presentar el resultado con dos vistas coherentes (cámaras virtuales) para inspección humana y métricas?
 
-## Build / test / install
+### Fuera de alcance (por ahora)
 
-```bash
-./gradlew :app:testDebugUnitTest
-./gradlew assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- Aplicación Android, ARCore, APK, UI móvil
+- Producto, alertas en tiempo real o certificación de seguridad
+- Pipelines de implementación “cerrados”; primero validar el método con datos reales
 
-## Latencia offline
+---
 
-```bash
-python3 scripts/latency_budget.py
-python3 scripts/latency_budget.py --csv samples/latency_sample.csv
-```
+## Datos de captura
 
-En dispositivo: Logcat tag `GroundHazardLatency` (JSON por frame).
+Las únicas evidencias retenidas de la fase previa están en [`investigacion/`](investigacion/): pares de fotos + JSON de telemetría (pitch/roll, foco, altura estimada, acelerómetro).
 
-## Uso
+Sesión inicial: [`investigacion/capturas/20261203_201824/`](investigacion/capturas/20261203_201824/).
 
-1. **Start ARCore** — pide cámara; mueve el teléfono para que ARCore genere depth.
-2. **Synthetic** — inyecta un escalón sintético ~12 cm a ~0.9 m (valida detector + latencia sin hardware depth).
-3. Overlay muestra e2e software, p95 vs presupuesto 130 ms y margen cinemático.
+---
 
-## Umbrales canónicos (`ThreatScope`)
+## Próximos pasos
 
-- Altura mín. hazard: **8 cm**
-- Rango: **0.4 – 1.5 m**
-- ROI lateral: **±0.4 m**
-- Presupuesto software p95: **≤ 130 ms**
+Trabajar exclusivamente bajo `investigacion/`: hipótesis, notebooks/scripts de análisis, métricas y conclusiones. La app móvil solo se planteará cuando el método esté validado offline.
